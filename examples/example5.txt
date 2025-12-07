@@ -1,0 +1,28 @@
+// Komplex pelda - Fibonacci sorozat n-edik elemenek szamitasa
+
+function fib(n) {
+    if (n <= 1) {
+        return n;
+    }
+    
+    a = 0;
+    b = 1;
+    i = 2;
+    
+    while (i <= n) {
+        temp = a + b;
+        a = b;
+        b = temp;
+        i = i + 1;
+    }
+    
+    return b;
+}
+
+// Fibonacci sorozat elso nehany eleme
+fib5 = fib(5);   // 5
+fib10 = fib(10); // 55
+
+result = fib5 + fib10;
+
+// Eredmeny: fib5 = 5, fib10 = 55, result = 60

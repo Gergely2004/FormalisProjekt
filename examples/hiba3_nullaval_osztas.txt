@@ -1,0 +1,5 @@
+// Nullaval valo osztas hiba
+x = 100;
+y = 0;
+eredmeny = x / y;  // Nullaval osztas!
+print(eredmeny);

@@ -1,0 +1,5 @@
+// Nem definialt valtozo hasznalata
+x = 10;
+y = 20;
+eredmeny = x + y + z;  // z nincs definiálva
+print(eredmeny);

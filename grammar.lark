@@ -1,0 +1,76 @@
+?start: program
+
+program: statement+
+
+?statement: assignment
+          | function_def
+          | function_call
+          | if_statement
+          | while_statement
+          | return_statement
+          | expression
+
+// Ertekadas
+assignment: NAME "=" expression ";"
+
+// Függvény definíció
+function_def: "function" NAME "(" parameter_list? ")" "{" statement* "}"
+
+parameter_list: NAME ("," NAME)*
+
+// Fuggveny hivas
+function_call: NAME "(" argument_list? ")" ";"
+
+argument_list: expression ("," expression)*
+
+// Vezerlesi szerkezetek
+if_statement: "if" "(" expression ")" "{" statement* "}" else_block?
+
+else_block: "else" "{" statement* "}"
+
+while_statement: "while" "(" expression ")" "{" statement* "}"
+
+// Return utasitas
+return_statement: "return" expression? ";"
+
+// Kifejezesek
+?expression: comparison
+
+?comparison: add_expr
+           | comparison "==" add_expr   -> eq
+           | comparison "!=" add_expr   -> neq
+           | comparison "<" add_expr    -> lt
+           | comparison ">" add_expr    -> gt
+           | comparison "<=" add_expr   -> lte
+           | comparison ">=" add_expr   -> gte
+
+?add_expr: mul_expr
+         | add_expr "+" mul_expr  -> add
+         | add_expr "-" mul_expr  -> sub
+
+?mul_expr: unary_expr
+         | mul_expr "*" unary_expr  -> mul
+         | mul_expr "/" unary_expr  -> div
+         | mul_expr "%" unary_expr  -> mod
+
+?unary_expr: atom
+           | "-" unary_expr  -> neg
+           | "!" unary_expr  -> not
+
+?atom: NUMBER              -> number
+     | NAME                -> var
+     | NAME "(" argument_list? ")"  -> func_call_expr
+     | "(" expression ")"
+
+// Terminalok
+NAME: /[a-zA-Z_][a-zA-Z0-9_]*/
+NUMBER: /\d+(\.\d+)?/
+
+// Whitespace es kommentek
+%import common.WS
+%ignore WS
+
+COMMENT: "//" /[^\n]*/
+BLOCK_COMMENT: "/*" /(.|\n)*?/ "*/"
+%ignore COMMENT
+%ignore BLOCK_COMMENT

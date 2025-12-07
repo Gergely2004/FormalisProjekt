@@ -1,0 +1,7 @@
+// Egyszeru aritmetikai muveletek es valtozok
+
+x = 10;
+y = 20;
+z = x + y * 2;
+
+// Eredmeny: z = 10 + 20 * 2 = 10 + 40 = 50

@@ -1,0 +1,6 @@
+// Egyszeru osszeadas
+
+x = 5;
+y = 10;
+osszeg = x + y;
+print(osszeg);

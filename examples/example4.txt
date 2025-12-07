@@ -1,0 +1,19 @@
+// Fuggvenyek definialasa es hivasa
+
+// Ket szam osszeadasa
+function add(a, b) {
+    result = a + b;
+    return result;
+}
+
+// Negyzetszamitas
+function square(x) {
+    return x * x;
+}
+
+// Fuggvenyek hasznalata
+sum = add(5, 3);
+sq = square(4);
+complex = add(square(2), square(3));
+
+// Eredmeny: sum = 8, sq = 16, complex = 13 (2^2 + 3^2 = 4 + 9)
